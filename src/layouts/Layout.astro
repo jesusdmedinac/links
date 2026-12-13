@@ -1,0 +1,214 @@
+---
+import "../styles/global.css";
+import { PROFILE } from "../config.ts";
+import { UI_ICONS } from "../icons.ts";
+
+interface Props {
+  title?: string;
+  description?: string;
+  canonicalUrl: string;
+}
+
+const {
+  title = PROFILE.siteTitle,
+  description = PROFILE.siteDescription,
+  canonicalUrl,
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="es" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#090b11" />
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <!-- Open Graph / Social -->
+    <meta property="og:type" content="profile" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={PROFILE.avatarUrl} />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={PROFILE.avatarUrl} />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600&family=Rubik:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <script is:inline>
+      (function () {
+        try {
+          var saved = localStorage.getItem("links-theme");
+          var preferred = window.matchMedia("(prefers-color-scheme: light)").matches
+            ? "light"
+            : "dark";
+          var theme = saved === "light" || saved === "dark" ? saved : preferred;
+          document.documentElement.setAttribute("data-theme", theme);
+        } catch (_) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <main class="shell">
+      <div class="topbar">
+        <button
+          type="button"
+          class="icon-btn"
+          id="share-btn"
+          aria-label="Compartir página"
+          title="Compartir"
+          set:html={UI_ICONS.share}
+        />
+        <button
+          type="button"
+          class="icon-btn"
+          id="theme-btn"
+          aria-label="Cambiar tema"
+          title="Cambiar tema"
+        >
+          <span id="theme-icon" set:html={UI_ICONS.sun} />
+        </button>
+      </div>
+
+      <slot />
+    </main>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script is:inline define:vars={{ sunSvg: UI_ICONS.sun, moonSvg: UI_ICONS.moon }}>
+      (function () {
+        var root = document.documentElement;
+        var themeBtn = document.getElementById("theme-btn");
+        var themeIcon = document.getElementById("theme-icon");
+        var shareBtn = document.getElementById("share-btn");
+        var toast = document.getElementById("toast");
+        var toastTimer = null;
+
+        function syncThemeIcon() {
+          var current = root.getAttribute("data-theme") || "dark";
+          if (themeIcon) {
+            themeIcon.innerHTML = current === "dark" ? sunSvg : moonSvg;
+          }
+        }
+
+        function showToast(message) {
+          if (!toast) return;
+          toast.textContent = message;
+          toast.classList.add("is-visible");
+          clearTimeout(toastTimer);
+          toastTimer = setTimeout(function () {
+            toast.classList.remove("is-visible");
+          }, 2200);
+        }
+
+        syncThemeIcon();
+
+        if (themeBtn) {
+          themeBtn.addEventListener("click", function () {
+            var current = root.getAttribute("data-theme") || "dark";
+            var next = current === "dark" ? "light" : "dark";
+            root.setAttribute("data-theme", next);
+            try {
+              localStorage.setItem("links-theme", next);
+            } catch (_) {}
+            syncThemeIcon();
+          });
+        }
+
+        if (shareBtn) {
+          shareBtn.addEventListener("click", async function () {
+            var url = window.location.href;
+            if (navigator.share) {
+              try {
+                await navigator.share({ title: document.title, url: url });
+                return;
+              } catch (_) {}
+            }
+            try {
+              await navigator.clipboard.writeText(url);
+              showToast("Enlace copiado");
+            } catch (_) {
+              showToast(url);
+            }
+          });
+        }
+      })();
+    </script>
+  </body>
+</html>
+
+<style>
+  .topbar {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .icon-btn {
+    appearance: none;
+    border: 1px solid var(--border);
+    background: var(--bg-elevated);
+    color: var(--text-secondary);
+    width: 38px;
+    height: 38px;
+    border-radius: var(--radius-pill);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition:
+      border-color 150ms ease,
+      color 150ms ease,
+      transform 150ms ease,
+      background-color 150ms ease;
+  }
+
+  .icon-btn:hover {
+    border-color: var(--border-hover);
+    color: var(--text-primary);
+  }
+
+  .icon-btn:active {
+    transform: scale(0.95);
+  }
+
+  .icon-btn:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  .toast {
+    position: fixed;
+    bottom: 1.25rem;
+    left: 50%;
+    transform: translateX(-50%) translateY(16px);
+    background: var(--text-primary);
+    color: var(--bg);
+    font-size: 0.84rem;
+    font-weight: 500;
+    padding: 0.55rem 1rem;
+    border-radius: var(--radius-pill);
+    opacity: 0;
+    pointer-events: none;
+    transition:
+      opacity 180ms ease,
+      transform 180ms ease;
+    z-index: 20;
+  }
+
+  .toast.is-visible {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+</style>

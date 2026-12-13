@@ -1,0 +1,9 @@
+# Copy this file to .dev.vars for local development with `cf dev`
+# Never commit .dev.vars to git.
+
+# Create an internal integration at https://www.notion.so/profile/integrations
+# Then share the "Social Links (Bio)" database with that integration.
+NOTION_TOKEN=ntn_your_notion_integration_token_here
+
+# Optional secret used to purge the edge cache on demand via POST /api/revalidate
+REVALIDATE_SECRET=change-me-to-a-random-string
