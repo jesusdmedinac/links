@@ -44,6 +44,18 @@ describe("mapNotionPageToLink", () => {
     });
   });
 
+  it("leaves icon undefined when Notion Icon is unset so automatic favicon is used", () => {
+    const result = mapNotionPageToLink({
+      id: "page-3",
+      properties: {
+        Title: { type: "title", title: [{ plain_text: "Blog" }] },
+        URL: { type: "url", url: "https://blog.jesusdmedinac.com" },
+      },
+    });
+
+    expect(result?.icon).toBeUndefined();
+  });
+
   it("drops rows with missing title or unsafe URL", () => {
     expect(
       mapNotionPageToLink({
