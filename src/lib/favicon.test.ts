@@ -11,4 +11,13 @@ describe("resolveLinkIcon", () => {
       fallbackIcon: "globe",
     });
   });
+
+  it("preserves explicit Notion Icon as an SVG override", () => {
+    const resolved = resolveLinkIcon("https://github.com/jesusdmedinac", "github");
+
+    expect(resolved).toEqual({
+      kind: "svg",
+      icon: "github",
+    });
+  });
 });

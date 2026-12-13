@@ -13,8 +13,12 @@ export type ResolvedLinkIcon =
 
 export function resolveLinkIcon(
   url: string,
-  _explicitIcon?: IconName,
+  explicitIcon?: IconName,
 ): ResolvedLinkIcon {
+  if (explicitIcon) {
+    return { kind: "svg", icon: explicitIcon };
+  }
+
   try {
     const parsed = new URL(url);
     if (parsed.protocol === "https:" || parsed.protocol === "http:") {
