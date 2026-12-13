@@ -2,6 +2,7 @@ export type IconName =
   | "globe"
   | "youtube"
   | "instagram"
+  | "facebook"
   | "linkedin"
   | "github"
   | "x"
@@ -49,6 +50,7 @@ export interface ProfileConfig {
   bio: string;
   location: string;
   avatarUrl: string;
+  avatarWebpUrl?: string;
   initials: string;
   siteTitle: string;
   siteDescription: string;

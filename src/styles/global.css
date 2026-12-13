@@ -1,38 +1,77 @@
 :root {
-  --bg: #090b11;
-  --bg-elevated: #121722;
-  --bg-card-hover: #181f2e;
-  --border: rgba(163, 172, 200, 0.14);
-  --border-hover: rgba(197, 97, 246, 0.45);
-  --text-primary: #f3f4f7;
-  --text-secondary: #9aa5c4;
-  --text-muted: #6f7c9e;
-  --accent: #c561f6;
-  --accent-strong: #7611a6;
-  --accent-surface: rgba(197, 97, 246, 0.11);
-  --accent-border: rgba(197, 97, 246, 0.34);
-  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 24px rgba(0, 0, 0, 0.25);
-  --font-body: "Public Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --font-display: "Rubik", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --radius-lg: 18px;
+  /* Chassis Base — Titanium & Graphite (sf-active-serendipity) */
+  --metal-void: #090a0d;
+  --metal-gunmetal: #0f1115;
+  --metal-titanium: #16181d;
+  --metal-steel-mid: #1d2127;
+  --metal-steel-bright: #282e37;
+
+  /* 1px Hardware Bevels */
+  --chamfer-light: rgba(255, 255, 255, 0.18);
+  --chamfer-subtle: rgba(255, 255, 255, 0.08);
+  --chamfer-dark: rgba(0, 0, 0, 0.6);
+
+  /* Zora Signature Spectrum */
+  --zora-violet: #8A4DFF;
+  --zora-orchid: #A732FD;
+  --zora-magenta: #CD00EC;
+  --zora-fuchsia: #E200C1;
+  --zora-raspberry: #ED158A;
+  --zora-gradient: linear-gradient(
+    135deg,
+    #8A4DFF 0%,
+    #A732FD 25%,
+    #CD00EC 50%,
+    #E200C1 75%,
+    #ED158A 100%
+  );
+  --zora-gradient-subtle: linear-gradient(
+    135deg,
+    rgba(138, 77, 255, 0.14) 0%,
+    rgba(237, 21, 138, 0.12) 100%
+  );
+  --zora-glow: rgba(167, 50, 253, 0.32);
+
+  /* Surfaces & Text */
+  --card-surface: linear-gradient(160deg, #171a20 0%, #101216 100%);
+  --card-surface-hover: linear-gradient(160deg, #1d2128 0%, #13161c 100%);
+  --btn-surface: linear-gradient(145deg, #22262d 0%, #15181d 100%);
+  --dot-grid: rgba(255, 255, 255, 0.05);
+
+  --text-laser-white: #f3f5f8;
+  --text-metal-secondary: #9aa4b2;
+  --text-engraved: #667282;
+  --text-action: #c9abff;
+
+  /* Typography */
+  --font-sans: -apple-system, BlinkMacSystemFont, "Inter", "Geist", "Segoe UI", Roboto, sans-serif;
+  --font-mono: "JetBrains Mono", "SF Mono", Menlo, Consolas, monospace;
+
+  --radius-lg: 20px;
   --radius-md: 14px;
-  --radius-pill: 999px;
+  --radius-sm: 8px;
 }
 
 :root[data-theme="light"] {
-  --bg: #f6f7fb;
-  --bg-elevated: #ffffff;
-  --bg-card-hover: #fcfcff;
-  --border: rgba(20, 25, 37, 0.1);
-  --border-hover: rgba(118, 17, 166, 0.38);
-  --text-primary: #0f1420;
-  --text-secondary: #4e5975;
-  --text-muted: #727e9c;
-  --accent: #7611a6;
-  --accent-strong: #5a0b82;
-  --accent-surface: rgba(118, 17, 166, 0.08);
-  --accent-border: rgba(118, 17, 166, 0.28);
-  --shadow-card: 0 1px 2px rgba(9, 11, 17, 0.04), 0 6px 20px rgba(9, 11, 17, 0.05);
+  --metal-void: #f3f4f7;
+  --metal-gunmetal: #ffffff;
+  --metal-titanium: #f8f9fb;
+  --metal-steel-mid: #eceef2;
+  --metal-steel-bright: #dfe3ea;
+
+  --chamfer-light: rgba(255, 255, 255, 0.9);
+  --chamfer-subtle: rgba(15, 17, 21, 0.09);
+  --chamfer-dark: rgba(15, 17, 21, 0.14);
+
+  --card-surface: linear-gradient(160deg, #ffffff 0%, #f6f7fa 100%);
+  --card-surface-hover: linear-gradient(160deg, #ffffff 0%, #eff1f6 100%);
+  --btn-surface: linear-gradient(145deg, #ffffff 0%, #eef0f4 100%);
+  --dot-grid: rgba(15, 17, 21, 0.06);
+
+  --text-laser-white: #0f1115;
+  --text-metal-secondary: #4b5563;
+  --text-engraved: #6b7280;
+  --text-action: #7611a6;
 }
 
 *,
@@ -54,36 +93,64 @@ html[data-theme="light"] {
 
 body {
   min-height: 100dvh;
-  background-color: var(--bg);
-  background-image: radial-gradient(
-    ellipse 80% 45% at 50% -10%,
-    rgba(118, 17, 166, 0.22),
-    transparent 70%
-  );
-  color: var(--text-primary);
-  font-family: var(--font-body);
+  background-color: var(--metal-void);
+  color: var(--text-laser-white);
+  font-family: var(--font-sans);
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
   display: flex;
   flex-direction: column;
   align-items: center;
   padding: 1.25rem 1rem 3rem;
+  position: relative;
+  overflow-x: hidden;
 }
 
-:root[data-theme="light"] body {
-  background-image: radial-gradient(
-    ellipse 80% 45% at 50% -10%,
-    rgba(197, 97, 246, 0.14),
-    transparent 70%
+/* Subtle Metal Dot-Matrix Grid */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background-image: radial-gradient(var(--dot-grid) 1px, transparent 1px);
+  background-size: 24px 24px;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.7;
+}
+
+/* Subtle Ambient Zora Horizon Glow */
+body::after {
+  content: "";
+  position: fixed;
+  top: -140px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(680px, 120vw);
+  height: 280px;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(138, 77, 255, 0.16) 0%,
+    rgba(237, 21, 138, 0.08) 45%,
+    transparent 72%
   );
+  pointer-events: none;
+  z-index: 0;
 }
 
 .shell {
+  position: relative;
+  z-index: 1;
   width: 100%;
-  max-width: 520px;
+  max-width: 540px;
   display: flex;
   flex-direction: column;
-  gap: 1.5rem;
+  gap: 1.25rem;
+}
+
+*:focus-visible {
+  outline: 2px solid var(--zora-violet);
+  outline-offset: 2px;
 }
 
 @media (prefers-reduced-motion: reduce) {

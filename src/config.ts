@@ -5,26 +5,32 @@ export const PROFILE: ProfileConfig = {
   handle: "@jesusdmedinac",
   bio: "Senior Android & Kotlin Multiplatform Engineer · Content Creator",
   location: "Android · KMP · Compose",
-  avatarUrl: "https://jesusdmedinac.com/assets/portrait.jpg",
+  avatarUrl: "/avatar.jpg",
+  avatarWebpUrl: "/avatar.webp",
   initials: "JM",
   siteTitle: "Jesús Daniel Medina (@jesusdmedinac) — Links",
   siteDescription:
     "Links oficiales de Jesús Daniel Medina: portfolio, YouTube, blog técnico, proyectos open source y redes sociales.",
   socials: [
     {
+      label: "GitHub",
+      url: "https://github.com/jesusdmedinac",
+      icon: "github",
+    },
+    {
       label: "Instagram",
       url: "https://www.instagram.com/jesusdmedinac",
       icon: "instagram",
     },
     {
+      label: "Facebook",
+      url: "https://www.facebook.com/jesusdmedinac",
+      icon: "facebook",
+    },
+    {
       label: "YouTube",
       url: "https://www.youtube.com/@jesusdmedinac/",
       icon: "youtube",
-    },
-    {
-      label: "GitHub",
-      url: "https://github.com/jesusdmedinac",
-      icon: "github",
     },
     {
       label: "LinkedIn",
