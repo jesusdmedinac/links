@@ -20,4 +20,13 @@ describe("resolveLinkIcon", () => {
       icon: "github",
     });
   });
+
+  it("falls back to mail SVG icon for mailto links", () => {
+    const resolved = resolveLinkIcon("mailto:hi@jesusdmedinac.com");
+
+    expect(resolved).toEqual({
+      kind: "svg",
+      icon: "mail",
+    });
+  });
 });

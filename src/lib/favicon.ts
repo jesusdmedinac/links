@@ -21,6 +21,9 @@ export function resolveLinkIcon(
 
   try {
     const parsed = new URL(url);
+    if (parsed.protocol === "mailto:") {
+      return { kind: "svg", icon: "mail" };
+    }
     if (parsed.protocol === "https:" || parsed.protocol === "http:") {
       const domain = parsed.hostname.replace(/^www\./, "");
       if (domain) {
