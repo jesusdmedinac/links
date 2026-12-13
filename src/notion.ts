@@ -90,7 +90,8 @@ export function mapNotionPageToLink(page: NotionPage): LinkItem | null {
 
   const subtitle = readPlainText(props.Subtitle) || undefined;
   const rawIcon = props.Icon?.select?.name?.toLowerCase() as IconName | undefined;
-  const icon: IconName = rawIcon && VALID_ICONS.has(rawIcon) ? rawIcon : "globe";
+  const icon: IconName | undefined =
+    rawIcon && VALID_ICONS.has(rawIcon) ? rawIcon : undefined;
 
   const rawCategory = props.Category?.select?.name as LinkCategory | undefined;
   const category =

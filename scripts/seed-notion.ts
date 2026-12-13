@@ -54,7 +54,7 @@ async function main() {
             rich_text: link.subtitle ? [{ text: { content: link.subtitle } }] : [],
           },
           Category: link.category ? { select: { name: link.category } } : undefined,
-          Icon: { select: { name: link.icon } },
+          Icon: link.icon ? { select: { name: link.icon } } : undefined,
           Order: { number: link.order },
           Featured: { checkbox: link.featured },
           Active: { checkbox: true },

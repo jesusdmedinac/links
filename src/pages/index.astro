@@ -30,7 +30,7 @@ const year = new Date().getFullYear();
 <Layout canonicalUrl={canonicalUrl}>
   <ProfileHeader profile={PROFILE} />
 
-  <section class="links-section" aria-label="Enlaces destacados">
+  <section class="links-section" aria-label="Enlaces">
     {
       orderedLinks.length > 0 ? (
         orderedLinks.map((link) => <LinkCard link={link} />)
@@ -60,30 +60,27 @@ const year = new Date().getFullYear();
   .empty-state {
     text-align: center;
     padding: 2rem 1rem;
-    border: 1px dashed var(--border);
+    border: 1px dashed var(--chamfer-subtle);
     border-radius: var(--radius-md);
-    color: var(--text-secondary);
-    font-size: 0.92rem;
+    color: var(--text-metal-secondary);
+    font-size: 0.9rem;
   }
 
   .footer {
-    margin-top: 1rem;
+    margin-top: 0.75rem;
     text-align: center;
-    font-size: 0.78rem;
-    color: var(--text-muted);
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    color: var(--text-engraved);
   }
 
   .footer a {
-    color: var(--text-secondary);
+    color: var(--text-metal-secondary);
     text-decoration: none;
-    border-bottom: 1px solid transparent;
-    transition:
-      color 150ms ease,
-      border-color 150ms ease;
+    transition: color 150ms ease;
   }
 
   .footer a:hover {
-    color: var(--text-primary);
-    border-color: var(--border-hover);
+    color: var(--text-laser-white);
   }
 </style>
