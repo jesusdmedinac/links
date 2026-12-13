@@ -27,7 +27,7 @@ export interface LinkItem {
   url: string;
   subtitle?: string;
   category?: LinkCategory;
-  icon: IconName;
+  icon?: IconName;
   order: number;
   featured: boolean;
 }
