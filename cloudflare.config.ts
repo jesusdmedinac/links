@@ -6,6 +6,7 @@ export default defineConfig({
     entrypoint: "@astrojs/cloudflare/entrypoints/server",
     compatibilityDate: "2026-12-12",
     compatibilityFlags: ["nodejs_compat"],
+    domains: ["links.jesusdmedinac.com"],
     observability: {
       enabled: true,
       logs: {
